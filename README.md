@@ -11,7 +11,7 @@ Démo : https://arnaudskm.github.io/rachat-franchise-conseiller/ (Pages, source 
 
 ## Marque blanche
 Tout le thème (couleurs, logo, police, rayon) est dans `src/brand.config.ts`.
-Changer de marque : `?brand=arval` dans l'URL ou `VITE_BRAND=arval` au build. Les valeurs Arval sont provisoires.
+Cette branche (`arval-white-label`) utilise Arval par défaut ; `?brand=cnp` rétablit CNP. Valeurs Arval : vert #00915A vérifié, le reste est à confirmer avec la charte.
 
 ## Données du parcours
 - À saisir : VIN, montant financé (10 000–150 000 €), durée (12–72 mois), date d'effet, SIRET, représentant, contact, bénéficiaires effectifs.

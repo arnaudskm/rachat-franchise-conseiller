@@ -3,6 +3,7 @@
 
 :root {
   --primary: #002364;
+  --ink: #002364;
   --accent: #c1005a;
   --surface: #eff5fa;
   --tint: #dde9f5;
@@ -19,6 +20,7 @@
 
 @theme inline {
   --color-primary: var(--primary);
+  --color-ink: var(--ink);
   --color-accent: var(--accent);
   --color-surface: var(--surface);
   --color-tint: var(--tint);
@@ -37,6 +39,6 @@
 body {
   margin: 0;
   background: var(--background);
-  color: var(--primary);
+  color: var(--ink);
   font-family: var(--font-brand);
 }

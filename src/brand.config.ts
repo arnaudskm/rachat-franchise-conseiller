@@ -5,6 +5,7 @@ export interface Brand {
   logoSrc?: string
   colors: {
     primary: string
+    ink: string
     accent: string
     surface: string
     tint: string
@@ -25,6 +26,7 @@ const cnp: Brand = {
   logoText: 'CNP',
   colors: {
     primary: '#002364',
+    ink: '#002364',
     accent: '#c1005a',
     surface: '#eff5fa',
     tint: '#dde9f5',
@@ -40,22 +42,35 @@ const cnp: Brand = {
   radius: '4px',
 }
 
-// À ajuster avec la charte Arval (couleurs, logo) : valeurs provisoires.
+// Vert Arval (#00915A, source Brandfetch). Les autres valeurs sont dérivées : à confirmer avec la charte.
 const arval: Brand = {
   ...cnp,
   name: 'Arval',
   logoText: 'arval',
-  colors: { ...cnp.colors, primary: '#00a651', accent: '#0072bc', surface: '#f1f8f4', tint: '#dff1e7' },
+  colors: {
+    ...cnp.colors,
+    primary: '#00915a',
+    ink: '#1d2b26',
+    accent: '#00704a',
+    surface: '#edf6f1',
+    tint: '#d8ece3',
+    success: '#00915a',
+    info: '#2f7f9e',
+    teal: '#00915a',
+    chartMuted: '#7cc4a4',
+    danger: '#b3261e',
+  },
 }
 
 export const brands = { cnp, arval }
-const key = new URLSearchParams(window.location.search).get('brand') ?? import.meta.env.VITE_BRAND ?? 'cnp'
+const key = new URLSearchParams(window.location.search).get('brand') ?? import.meta.env.VITE_BRAND ?? 'arval'
 export const brand: Brand = brands[key as keyof typeof brands] ?? cnp
 
 export function applyBrand(b: Brand = brand) {
   const r = document.documentElement.style
   const c = b.colors
   r.setProperty('--primary', c.primary)
+  r.setProperty('--ink', c.ink)
   r.setProperty('--accent', c.accent)
   r.setProperty('--surface', c.surface)
   r.setProperty('--tint', c.tint)
