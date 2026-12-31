@@ -23,6 +23,7 @@ export interface Brand {
 const cnp: Brand = {
   name: 'CNP Assurances',
   logoText: 'CNP',
+  logoSrc: `${import.meta.env.BASE_URL}cnp-logo.png`,
   colors: {
     primary: '#002364',
     accent: '#c1005a',

@@ -30,7 +30,7 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
       <aside className={cn('flex h-full flex-col bg-surface', collapsed ? 'w-[72px]' : 'w-[260px] max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-40 max-lg:shadow-lg')}>
         <div className={cn('flex items-start px-4 pt-4', collapsed ? 'flex-col items-center gap-3' : 'justify-between')}>
           {brand.logoSrc ? (
-            <img src={brand.logoSrc} alt={brand.name} className="h-9" />
+            <img src={brand.logoSrc} alt={brand.name} className="h-12 w-auto max-w-full object-contain" />
           ) : (
             <span className="text-2xl font-black tracking-tight text-primary">{brand.logoText}</span>
           )}
