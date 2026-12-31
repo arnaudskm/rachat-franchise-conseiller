@@ -14,8 +14,10 @@ const nav = [
 
 const footerLinks = ['Mentions légales', 'Charte de protection des données', 'Charte relative aux cookies', 'Prérequis techniques']
 
+const isMobile = () => window.matchMedia('(max-width: 1023px)').matches
+
 export function Layout({ active, collapseOnFlow, onNavigate, children }: { active: NavKey; collapseOnFlow: boolean; onNavigate: (k: NavKey) => void; children: ReactNode }) {
-  const [collapsed, setCollapsed] = useState(collapseOnFlow)
+  const [collapsed, setCollapsed] = useState(collapseOnFlow || isMobile())
   const [prevFlow, setPrevFlow] = useState(collapseOnFlow)
   // Le menu se réduit au lancement d'une souscription et se rouvre à la sortie.
   if (prevFlow !== collapseOnFlow) {
@@ -24,7 +26,8 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
   }
   return (
     <div className="flex min-h-screen">
-      <aside className={cn('relative flex shrink-0 flex-col bg-surface transition-[width] duration-200', collapsed ? 'w-[72px]' : 'w-[260px]')}>
+      <div className={cn('relative shrink-0 transition-[width] duration-200', collapsed ? 'w-[72px]' : 'w-[72px] lg:w-[260px]')}>
+      <aside className={cn('flex h-full flex-col bg-surface', collapsed ? 'w-[72px]' : 'w-[260px] max-lg:absolute max-lg:inset-y-0 max-lg:left-0 max-lg:z-40 max-lg:shadow-lg')}>
         <div className={cn('flex items-start px-4 pt-4', collapsed ? 'flex-col items-center gap-3' : 'justify-between')}>
           {brand.logoSrc ? (
             <img src={brand.logoSrc} alt={brand.name} className="h-9" />
@@ -47,7 +50,10 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
               <button
                 key={key}
                 title={label}
-                onClick={() => (key === 'dashboard' || key === 'subscription') && onNavigate(key)}
+                onClick={() => {
+                  if (isMobile()) setCollapsed(true)
+                  if (key === 'dashboard' || key === 'subscription') onNavigate(key)
+                }}
                 className={cn(
                   'flex h-11 cursor-pointer items-center gap-3 border-r-[3px] border-transparent text-left text-lg whitespace-nowrap',
                   collapsed ? 'justify-center' : 'pl-8',
@@ -67,8 +73,9 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
           {!collapsed && <span className="pl-12 text-xs">Version 01.02 2024</span>}
         </div>
       </aside>
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-[75px] items-center justify-end gap-6 pr-6 text-[15px]">
+        <header className="flex min-h-[75px] flex-wrap items-center justify-end gap-x-6 gap-y-2 px-4 text-[15px] md:pr-6">
           <span className="flex items-center gap-2">
             Prénom <b>Nom</b> <ChevronDown size={14} />
           </span>
@@ -82,10 +89,10 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
             <ChevronDown size={14} />
           </span>
         </header>
-        <main className="flex-1 pl-[118px] pr-[128px] pb-10">{children}</main>
-        <footer className="flex h-9 items-center justify-center text-sm">
+        <main className="w-full flex-1 px-4 pb-10 md:px-8 xl:pr-[128px] xl:pl-[118px]">{children}</main>
+        <footer className="flex min-h-9 flex-col items-center justify-center gap-y-1 sm:flex-row sm:flex-wrap px-4 py-2 text-sm">
           {footerLinks.map((l, i) => (
-            <span key={l} className={cn('px-4', i > 0 && 'border-l border-primary')}>
+            <span key={l} className={cn('px-4', i > 0 && 'sm:border-l sm:border-primary')}>
               {l}
             </span>
           ))}
@@ -96,8 +103,8 @@ export function Layout({ active, collapseOnFlow, onNavigate, children }: { activ
 }
 
 export const PageTitle = ({ children, action }: { children: ReactNode; action?: ReactNode }) => (
-  <div className="flex items-end justify-between border-b border-line pt-[36px] pb-4">
-    <h1 className="text-[32px] leading-10 font-bold">{children}</h1>
+  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pt-[36px] pb-4">
+    <h1 className="text-2xl leading-10 font-bold sm:text-[32px]">{children}</h1>
     {action}
   </div>
 )

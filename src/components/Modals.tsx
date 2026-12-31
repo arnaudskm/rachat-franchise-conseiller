@@ -27,7 +27,7 @@ export function ValidationModal({ open, outcome, onNew, onClose }: { open: boole
       <DialogContent>
         <DialogTitle className="text-xl font-bold">{title}</DialogTitle>
         <DialogDescription className="mt-3 leading-6">{text}</DialogDescription>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
           <Button variant="outline" onClick={onNew}>Nouvelle souscription</Button>
           <Button onClick={onClose}>Fermer</Button>
         </div>
@@ -62,7 +62,7 @@ export function InterruptModal({ open, onAbandon, onHold, onCancel }: { open: bo
             </label>
           ))}
         </RadioGroup.Root>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
           <Button variant="destructive" disabled={!reason} onClick={() => onAbandon(reason)}>Abandonner</Button>
           <Button variant="outline" disabled={!reason} onClick={() => onHold(reason)}>Mettre en attente</Button>
           <Button onClick={onCancel}>Annuler</Button>

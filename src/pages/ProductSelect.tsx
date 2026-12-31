@@ -15,7 +15,7 @@ export function ProductSelect({ value, onChange, onNext }: { value?: Product; on
     <>
       <PageTitle>Nouvelle adhésion</PageTitle>
       <div className="mt-6 rounded-lg bg-tint px-4 py-3 text-sm">Sélectionnez un produit parmi les offres ci-dessous.</div>
-      <div className="mt-6 grid grid-cols-2 gap-6" role="radiogroup">
+      <div className="mt-6 flex flex-col gap-6 md:flex-row" role="radiogroup">
         {products.map((p) => {
           const selected = value === p.id
           return (
@@ -24,7 +24,7 @@ export function ProductSelect({ value, onChange, onNext }: { value?: Product; on
               role="radio"
               aria-checked={selected}
               onClick={() => onChange(p.id)}
-              className={cn('cursor-pointer rounded-lg border bg-white p-4 text-left', selected ? 'border-primary shadow-md' : 'border-line')}
+              className={cn('flex-1 cursor-pointer rounded-lg border bg-white p-4 text-left', selected ? 'border-primary shadow-md' : 'border-line')}
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">{p.title}</h2>
@@ -35,7 +35,7 @@ export function ProductSelect({ value, onChange, onNext }: { value?: Product; on
           )
         })}
       </div>
-      <div className="mt-[200px] flex justify-end">
+      <div className="mt-10 flex justify-end">
         <Button disabled={!value} onClick={onNext} className="h-10 w-[90px]">Suivant</Button>
       </div>
     </>

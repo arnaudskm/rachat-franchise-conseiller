@@ -24,7 +24,7 @@ export function Step1({ onPrev, onNext }: { onPrev: () => void; onNext: () => vo
           Protection financière permettant de solder le financement en complétant l'indemnisation versée par l'assureur principal en cas de destruction totale ou de vol du véhicule.
         </p>
       </div>
-      <div className="mt-5 w-[464px] overflow-hidden rounded-lg border border-primary bg-background shadow-md">
+      <div className="mt-5 w-full max-w-[464px] overflow-hidden rounded-lg border border-primary bg-background shadow-md">
         <div className="px-5 pt-5">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold">Garantie Perte Financière</h2>
@@ -46,16 +46,16 @@ export function Step1({ onPrev, onNext }: { onPrev: () => void; onNext: () => vo
             </>
           )}
         </div>
-        <div className="flex items-center justify-between border-t border-line bg-white px-5 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-white px-5 py-3 text-sm">
           <span>Document d'information sur le produit d'assurance</span>
           <DocActions />
         </div>
       </div>
-      <button onClick={() => setOpen(!open)} className="mx-auto mt-[50px] flex w-[464px] cursor-pointer items-center justify-center gap-2">
+      <button onClick={() => setOpen(!open)} className="mt-8 flex w-full max-w-[464px] cursor-pointer items-center justify-center gap-2">
         {open ? 'Réduire les garanties' : 'Voir le détail des garanties'}
         {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
       </button>
-      <div className="mt-[40px] flex justify-between">
+      <div className="mt-10 flex justify-between gap-3">
         <Button variant="outline" onClick={onPrev} className="h-10 px-4">Précédent</Button>
         <Button onClick={onNext} className="h-10 px-4">Suivant</Button>
       </div>

@@ -21,7 +21,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </Card>
 )
 
-const Row = ({ children }: { children: React.ReactNode }) => <div className="grid grid-cols-2 gap-5">{children}</div>
+const Row = ({ children }: { children: React.ReactNode }) => <div className="flex flex-col gap-4 sm:flex-row sm:gap-5 [&>*]:min-w-0 [&>*]:flex-1 sm:[&>*]:max-w-[calc(50%-0.625rem)]">{children}</div>
 const Aside = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="rounded-lg bg-tint p-5">
     <h3 className="text-lg font-bold">{title}</h3>
@@ -45,8 +45,8 @@ export function Step2({ onPrev, onSubmit }: { onPrev: () => void; onSubmit: (d: 
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <PageTitle>Nouvelle adhésion</PageTitle>
       <Stepper step={2} total={2} label="Données Client" />
-      <div className="mt-6 grid grid-cols-[1fr_304px] items-start gap-4">
-        <div className="flex flex-col gap-4">
+      <div className="mt-6 flex flex-col items-stretch gap-4 lg:flex-row lg:items-start">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
           <Section title="Véhicule assuré">
             <Field label="VIN" required hint="Le VIN est le numéro d'identification unique de 17 caractères attribué à chaque véhicule lors de sa fabrication. Vous pouvez le retrouver sur la carte grise ou directement sur le véhicule." example="Exemple : VF1ABCD1234567890" error={errors.vin?.message}>
               <Input placeholder="VIN" maxLength={17} invalid={!!errors.vin} {...register('vin')} />
@@ -127,13 +127,13 @@ export function Step2({ onPrev, onSubmit }: { onPrev: () => void; onSubmit: (d: 
                 <Row><Field label="Date de naissance" required error={errors.beneficiaries?.[i]?.birthDate?.message}><Input type="date" {...register(`beneficiaries.${i}.birthDate`)} /></Field></Row>
               </div>
             ))}
-            <Button type="button" onClick={() => append({ firstName: '', birthName: '', birthDate: '' })} className="mt-4 h-8 w-full bg-info">
+            <Button type="button" onClick={() => append({ firstName: '', birthName: '', birthDate: '' })} className="mt-4 h-auto min-h-8 w-full bg-info py-1">
               <Plus size={16} /> Ajouter un bénéficiaire
             </Button>
           </Card>
         </div>
 
-        <aside className="flex flex-col gap-4">
+        <aside className="flex w-full flex-col gap-4 lg:w-[304px] lg:shrink-0">
           <Aside title="Garantie Perte Financière">
             <p className="mt-3 pl-2 leading-6">• Vol ou destruction totale du véhicule</p>
           </Aside>
@@ -150,7 +150,7 @@ export function Step2({ onPrev, onSubmit }: { onPrev: () => void; onSubmit: (d: 
           </Aside>
         </aside>
       </div>
-      <div className="mt-6 flex justify-between">
+      <div className="mt-6 flex justify-between gap-3">
         <Button type="button" variant="outline" onClick={onPrev}>Précédent</Button>
         <Button type="submit">Valider</Button>
       </div>

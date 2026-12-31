@@ -21,9 +21,9 @@ export function Dashboard({ onNew }: { onNew: () => void }) {
       <PageTitle action={<Button onClick={onNew} className="h-[42px] px-4">Nouvelle souscription</Button>}>Bonjour</PageTitle>
       <div className="mt-5">
         <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-4 gap-4">
+          <div className="flex flex-wrap gap-4">
             {kpis.map((k) => (
-              <Card key={k.label} className="h-[120px] px-5 pt-[26px]">
+              <Card key={k.label} className="min-h-[120px] min-w-[200px] flex-1 px-5 py-[26px]">
                 <div className={`text-[40px] leading-[44px] font-bold ${k.color}`}>{k.value}</div>
                 <div className="mt-2 font-bold">{k.label}</div>
               </Card>
@@ -31,9 +31,9 @@ export function Dashboard({ onNew }: { onNew: () => void }) {
           </div>
           <Card className="p-5">
             <h2 className="text-xl font-bold">Souscriptions</h2>
-            <div className="mt-6 flex items-center gap-7">
+            <div className="mt-6 flex flex-wrap items-center gap-7">
               <div
-                className="size-40 rounded-full"
+                className="size-40 shrink-0 rounded-full"
                 style={{ background: 'conic-gradient(var(--primary) 0 12%, var(--chart-muted) 12% 33%, var(--accent) 33% 100%)', transform: 'rotate(-4deg)' }}
                 role="img"
                 aria-label="Répartition des souscriptions"
