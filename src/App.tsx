@@ -31,7 +31,7 @@ export default function App() {
   }
 
   return (
-    <Layout active={inFlow ? 'subscription' : 'dashboard'} onNavigate={navigate}>
+    <Layout active={inFlow ? 'subscription' : 'dashboard'} collapseOnFlow={inFlow} onNavigate={navigate}>
       {view === 'dashboard' && <Dashboard onNew={() => setView('product')} />}
       {view === 'product' && <ProductSelect value={product} onChange={setProduct} onNext={() => setView('step1')} />}
       {view === 'step1' && <Step1 onPrev={() => setView('product')} onNext={() => setView('step2')} />}
