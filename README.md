@@ -16,6 +16,7 @@ Changer de marque : `?brand=arval` dans l'URL ou `VITE_BRAND=arval` au build. Le
 ## Données du parcours
 - À saisir : VIN, montant financé (10 000–150 000 €), durée (12–72 mois), date d'effet, SIRET, représentant, contact, bénéficiaires effectifs.
 - Via API (à brancher à partir du VIN) : immatriculation, marque, modèle, version.
+- Criblage LCB-FT (codes 10 à 50) simulé à la validation : `?lcbft=30` (suspendu) ou `?lcbft=40`/`50` (bloqué). Messages provisoires, en attente de la Conformité.
 - Hors parcours : n° de contrat, assureur, période (demandés au sinistre), formule/plafond, fréquence de paiement, mandat SEPA.
 
 Schéma et règles : `src/lib/subscription.ts`.

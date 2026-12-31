@@ -1,16 +1,32 @@
 import * as RadioGroup from '@radix-ui/react-radio-group'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import type { ScreeningOutcome } from '@/lib/screening'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 
-export function ValidationModal({ open, onNew, onClose }: { open: boolean; onNew: () => void; onClose: () => void }) {
+const outcomes = {
+  continue: {
+    title: 'Demande de souscription validée',
+    text: "Le client reçoit par e-mail ses documents précontractuels et dispose de 15 jours pour finaliser son adhésion via le lien « Finaliser mon adhésion ».",
+  },
+  suspended: {
+    title: 'Dossier suspendu',
+    // Message provisoire, en attente des éléments de langage de la Conformité.
+    text: "Le dossier est transmis à la Conformité pour analyse. Aucun lien de poursuite de parcours ni signature électronique ne sera généré tant qu'une décision n'a pas été rendue.",
+  },
+  blocked: {
+    title: 'Souscription impossible',
+    text: "Le parcours est bloqué suite aux contrôles de conformité. Aucun lien de poursuite de parcours ne peut être envoyé et aucune signature électronique ne peut être réalisée.",
+  },
+} as const
+
+export function ValidationModal({ open, outcome, onNew, onClose }: { open: boolean; outcome: ScreeningOutcome; onNew: () => void; onClose: () => void }) {
+  const { title, text } = outcomes[outcome]
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
-        <DialogTitle className="text-xl font-bold">Demande de souscription validée</DialogTitle>
-        <DialogDescription className="mt-3 leading-6">
-          La demande de souscription a bien été enregistrée. Le client va recevoir par e-mail les documents précontractuels pour finaliser sa souscription.
-        </DialogDescription>
+        <DialogTitle className="text-xl font-bold">{title}</DialogTitle>
+        <DialogDescription className="mt-3 leading-6">{text}</DialogDescription>
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="outline" onClick={onNew}>Nouvelle souscription</Button>
           <Button onClick={onClose}>Fermer</Button>
